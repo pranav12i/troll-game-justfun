@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flying Nagarjuna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="hint">CLICK ANYWHERE TO START</div>
+
+<div id="game">
+  <img id="player" src="nagajuna.png" />
+</div>
+
+<div id="score">Score: 0</div>
+
+<!-- START SCREEN OVERLAY -->
+<div id="startScreen">
+  <h1>🎮 Edhe Nagarjuna va</h1>
+  <p>Tap or press space to jump.<br>
+     Help Nagarjuna reach his destiny 😭</p>
+  <button id="startBtn">Start Game</button>
+</div>
+
+
+<audio id="bgm" src="motivation.mp3" loop></audio>
+<audio id="effect" src="edhey.mp3"></audio>
+
+<script>
+  const bgm = document.getElementById("bgm");
+  const effect = document.getElementById("effect");
+
+  bgm.volume = 0.4;
+  effect.volume = 0.8;
+
+  // Start BGM on first user interaction
+  document.addEventListener("click", () => {
+    bgm.play().catch(() => {});
+  }, { once: true });
+
+  // Effect sound function
+  function playEffect() {
+    effect.currentTime = 0;
+    effect.play().catch(() => {});
+  }
+
+<div id="fadeScreen"></div>
+
+  const bgAudio = document.getElementById("bgAudio");
+  bgAudio.volume = 0.7;
+
+  bgAudio.play().catch(() => {
+    console.log("Autoplay blocked, waiting for click...");
+    document.body.addEventListener("click", () => {
+      bgAudio.play();
+    }, { once: true });
+  });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

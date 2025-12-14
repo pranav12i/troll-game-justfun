@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>You Won 🎉</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: url("coolie.png") no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .content {
+      text-align: center;
+      color: white;
+      text-shadow: 2px 2px 10px black;
+      animation: fadeIn 2s ease;
+    }
+
+    .content img {
+      width: 250px;
+      margin-bottom: 20px;
+      animation: pop 1.5s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.5rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- WIN AUDIO -->
+  <audio id="winAudio" autoplay>
+    <source src="winner.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="content">
+    <!-- WIN IMAGE -->
+    <img src="majaa.png" alt="Credits Pranavi">
+
+    <h1>Ahh Vazhthukkal Vazhthukkal 🎉</h1>
+   
+  </div>
+
+  <script>
+    // Browser autoplay safety
+    const audio = document.getElementById("winAudio");
+    audio.play().catch(() => {
+      document.addEventListener("click", () => {
+        audio.play();
+      }, { once: true });
+    });
+  </script>
+
+</body>
+</html>

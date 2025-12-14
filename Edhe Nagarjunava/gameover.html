@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Over</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background: url("laipp.png") no-repeat center center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .vowel-text {
+      background-color: red;
+      color: white;
+      padding: 50px 100px;
+      border-radius: 40% / 30%;
+      font-size: 40px;
+      font-weight: bold;
+      text-align: center;   /*  CENTER FIX */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    #restartBtn {
+      margin-top: 40px;
+      padding: 15px 40px;
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      background-color: black;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #restartBtn:hover {
+      background-color: #222;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="vowel-text" id="resultText">
+    Life ah tholachitye da<br>
+    Score: 0
+  </div>
+
+  <!-- ✅ BUTTON OUTSIDE SCRIPT -->
+  <button id="restartBtn">GIVE A COMEBACK</button>
+
+  <audio id="gameOverAudio" src="audiomain.mp3"></audio>
+
+  <script>
+    // SCORE
+    const urlParams = new URLSearchParams(window.location.search);
+    const finalScore = urlParams.get("score") || 0;
+
+    document.getElementById("resultText").innerHTML =
+      `Life ah tholachitye da<br>Score: ${finalScore}`;
+
+    // AUDIO
+    const audio = document.getElementById("gameOverAudio");
+    audio.volume = 0.9;
+    audio.play().catch(() => {
+      document.body.addEventListener("click", () => audio.play(), { once: true });
+    });
+
+    // RESTART BUTTON
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      window.location.href = "indexx.html";
+    });
+  </script>
+
+</body>
+</html>
